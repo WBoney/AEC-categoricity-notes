@@ -1,0 +1,321 @@
+\subsection{Refining the supply of eligible levels (source Section 5.2)}
+\label{subsec:eligible-refinements}
+Source Section~5.2 separates two tasks: establishing eligibility by a
+model-theoretic theorem, and retaining enough already eligible levels
+after imposing further set-theoretic requirements
+\cite[pp.~30--31]{oai-ecc}. For example, source Proposition~4.3 proves
+categoricity and bounded-diagram homogeneity at cardinals $\mu$ of
+countable cofinality satisfying $t(\sigma)<\mu$ for every infinite
+$\sigma<\mu$. The theorem makes this closure condition sufficient;
+closure under a bound alone does not imply membership in an arbitrary
+eligible class $\mathcal S$.
+
+\begin{remark}[Closure points versus eligible limit points]
+\label{rem:eligible-closure-points}
+For a fixed set $A$ of uniformly definable ordinal-valued bound functions
+$(u_i)_{i\in A}$, with fixed set parameters, choose strictly increasing
+infinite cardinals with
+\[
+ \kappa_{n+1}>2^{\kappa_n},\qquad
+ \kappa_{n+1}>\sup\{u_i(\alpha):\alpha\leq\kappa_n,\ i\in A\}.
+\]
+Replacement makes the supremum set-sized. Then
+$\mu=\sup_{n<\omega}\kappa_n$ is a strong limit of countable
+cofinality, strictly closed under every $u_i$. Cardinal-valued bounds
+on cardinal arguments are handled by the same construction, restricting
+the arguments accordingly. This accommodates a fixed \emph{set} of
+definable bounds, not an arbitrary proper class of functions.
+
+If $\mathcal S$ is merely unbounded, closing under
+$s(\alpha)=\min\{\lambda\in\mathcal S:\lambda>\alpha\}$ yields
+$\sup(\mathcal S\cap\mu)=\mu$, but not necessarily $\mu\in\mathcal S$.
+Source Convention~5.3 therefore assumes, when asserting an unbounded
+supply after generic refinements, a fixed definable unbounded subclass
+$\mathcal T\subseteq\mathcal S$ closed under suprema of strictly
+increasing countable sequences. Choose the $\kappa_n$ above inside
+$\mathcal T$. Their supremum is then eligible as well as closed under
+the bounds, and has cofinally many smaller members of $\mathcal T$.
+This is an additional supply hypothesis, not a consequence of the
+working-scheme axioms or of arbitrary unboundedness.
+\end{remark}
+
+\begin{proposition}[Persistence of the supply hypothesis]
+\label{prop:eligible-refinements}
+Under source Convention~5.3, any finite sequence of threshold,
+bound-closure, and limit-point refinements retains a definable unbounded
+subclass closed under strictly increasing countable suprema.
+\end{proposition}
+\begin{proof}
+A threshold removes only an initial segment. For a fixed bound $u$,
+the preceding construction gives arbitrarily large members of
+$\mathcal T$ strictly closed under $u$. This subclass remains closed
+under strictly increasing countable suprema: if $\alpha<\sup_n\mu_n$,
+then $\alpha<\mu_n$ for some $n$, so $u(\alpha)<\mu_n<\sup_n\mu_n$.
+
+For any definable class $B$ of ordinals, put
+\[
+ \operatorname{Lim}(B)=\{\mu:\sup(B\cap\mu)=\mu>0\}.
+\]
+If the current eligible class $\mathcal S'$ contains such a
+$\mathcal T$, then $\mathcal T\cap\operatorname{Lim}(\mathcal T)$
+is an unbounded subclass of
+$\mathcal S'\cap\operatorname{Lim}(\mathcal S')$. It is unbounded by
+taking countable increasing suprema in $\mathcal T$. It has the same
+countable closure, since a strictly increasing sequence of its members
+itself witnesses unboundedness of $\mathcal T$ below its supremum.
+Iterate these arguments for the finite refinement list.
+\end{proof}
+
+\begin{remark}[The hierarchy reserved for source Section 13]
+The source announces a fixed bound majorant $\Phi$ for each later
+application and the classes
+\[
+ \begin{aligned}
+ G_0&=\{\mu:\mu\text{ is strong limit},\quad
+       \operatorname{cf}(\mu)=\omega,\quad
+       (\forall\alpha<\mu)\ \Phi(\alpha)<\mu\},\\
+ G_{j+1}&=G_j\cap\operatorname{Lim}(G_j)\quad(j<\omega),\\
+ G_\omega&=\bigcap_{j<\omega}G_j.
+ \end{aligned}
+\]
+Membership in $G_{j+1}$ supplies both the preceding requirements and
+cofinally many smaller levels satisfying them. Source Section~13
+constructs $\Phi$ and proves the required supply properties; these are
+announced, not established by the notation in Section~5.2. The classes
+serve as witnesses to the supply hypothesis, not as extra class
+parameters in the definitions of the bounds. Without that hypothesis,
+the generic statements remain conditional on their displayed closure
+and limit-point requirements; no unbounded supply is asserted.
+\end{remark}
+
+\subsection{Directed unions and padded orders (source Section 5.3)}
+\label{subsec:padded-orders}
+The first part of source Lemma~5.4 is the familiar passage from chain
+unions to directed unions, applied to the scheme's \emph{designated}
+arrows. A nonempty directed family of inclusion subobjects at one level
+$\mu$, whose union has total size $\mu$, has an eligible union with
+arrow inclusions. The common-upper-bound conclusion also holds into an
+eligible larger target \cite[Lemma 5.4, p.~32]{oai-ecc}.
+
+The source proves this by induction on the size of the directed family.
+A countable directed family has a cofinal increasing sequence. For an
+uncountable indexing size, fix a binary operation choosing upper bounds
+and express the index set as an increasing union of smaller subsets
+closed under that operation. Apply induction to these directed pieces
+and then chain closure to their unions. Each intermediate union still
+has size $\mu$, since it contains a stage of that size and lies in the
+total union. The common-upper-bound clause makes the resulting
+inclusions designated arrows. This uses established chain closure of
+the scheme under consideration; it cannot establish a new scheme's
+chain axiom by presupposing it.
+
+\begin{definition}[Padded order; source Lemma 5.4]
+\label{def:padded-order}
+A linear order $L$ is \emph{padded} at an eligible level $\mu$ if
+$|L|=\mu$ and $L$ contains a well-ordered subset of cardinality $\mu$;
+equivalently, it contains an order-isomorphic copy of the ordinal $\mu$.
+The copy need not be cofinal or convex.
+\end{definition}
+
+\begin{proposition}[Eligibility of padded presentations]
+\label{prop:padded-presentations}
+Under the structural and presentation clauses of the working package,
+$F(L)\in\mathcal C_\mu$ for every padded $L$ of eligible size $\mu$.
+Order embeddings between padded orders induce designated arrows,
+including between different eligible sizes. If the diagram clause holds,
+its term naturality extends to these presentations.
+\end{proposition}
+\begin{proof}
+Fix a padding subset $J_0\subseteq L$, and let $\mathcal J$ be all
+well-ordered subsets of $L$ of size $\mu$. The union of two well-ordered
+subsets of a linear order is well-ordered: a nonempty subset of their
+union has a least element obtained from the least elements of its
+nonempty intersections with the two sets. Thus $\mathcal J$ is directed.
+Every finite subset $s\subseteq L$ lies in $J_0\cup s\in\mathcal J$.
+Using the canonical inclusions of the presentations, finite supports give
+\[
+ F(L)=\bigcup_{J\in\mathcal J}F(J).
+\]
+The fixed recipe has at most $\mu$ labels at the levels under
+consideration, so each vertex of this union has size at most $\mu$;
+it has size at least $\mu$ because it contains $F(J_0)$ at that vertex.
+The directed-union assertion therefore proves eligibility, not just
+the existence of a formal structure $F(L)$.
+
+For an order embedding $L\to L'$, a well-ordered source suborder has a
+well-ordered image. Enlarge the image by a padding subset of $L'$ to
+obtain a well-ordered target suborder of the target's eligible size.
+The known presentation arrows and the common-upper-bound clause first
+give arrows from each source piece into $F(L')$, and then from their
+union. For naturality, amalgamate the indexing orders over the matched
+joint supports and append a sufficiently large eligible well-order.
+The resulting order is padded. Its two induced arrows identify the
+term lists, so diagram preservation gives their equality.
+\end{proof}
+
+\begin{remark}[Richness at a prescribed bound; source Lemma 5.5]
+\label{rem:rich-padded-orders}
+For every infinite $\eta$, source Lemma~5.5 constructs a dense linear
+order $Q_\eta$ without endpoints of size $2^\eta$ which fills every
+cut specified by at most $\eta$ parameters, including cuts with an
+empty side. Successive insertion then realizes every extension of an
+order pattern with at most $\eta$ old and at most $\eta$ new positions.
+The construction fills all small cuts for $\eta^+$ stages:
+$(2^\eta)^\eta=2^\eta$ bounds the requests at a stage, and regularity
+of $\eta^+$ puts every final parameter set into an earlier stage.
+
+If $\mu$ is strong limit and $\eta<\mu$, use the lexicographic sum
+\[
+ L_{\mu,\eta}=\sum_{\alpha<\mu\cdot\eta^+}Q_\eta,
+\]
+where the index uses ordinal multiplication. It has size $\mu$ and a
+well-ordered subset of that size. Since the index has cofinality
+$\eta^+$, a request with at most $\eta$ parameters and no upper bound
+is realized in a later summand. For a request with upper parameters,
+use the least summand meeting them and its cut-filling property.
+Thus $L_{\mu,\eta}$ has the same richness at bound $\eta$ and, when
+$\mu$ is eligible, is a padded order in the preceding sense.
+
+This order construction needs no hypothesis on $\operatorname{cf}(\mu)$.
+It gives a suitable order \emph{for each fixed} $\eta<\mu$, not a
+single order asserted to be $\mu$-saturated. Its use with the preceding
+proposition supplies rich indexing orders whose presentations are
+known to be eligible. Arbitrary-order evaluation alone still gives
+no such eligibility conclusion.
+\end{remark}
+
+\subsection{The initial scheme and naming data (source Section 5.4)}
+\label{subsec:initial-named-schemes}
+Source Proposition~5.6 is where the manuscript assembles the results
+of Sections~2--4 into the initial working scheme. Its shape has one
+vertex: at the sufficiently closed levels from Proposition~4.3,
+\[
+ \mathcal C_\mu=\K_\mu,\qquad
+ H(M,N)=\operatorname{Emb}_{\K}(M,N),
+\]
+with the original presentation $E$. This is a verification for single
+models, not a deduction of arbitrary diagram categoricity from vertex
+categoricity \cite[Proposition 5.6, pp.~33--34]{oai-ecc}.
+
+The AEC axioms give the structural closure clauses. Source Theorem~2.6
+supplies the presentations and mixed order arrows; categoricity makes
+their isomorphism closures exhaust $\K_\mu$. Proposition~4.2 supplies
+the stable diagrams, uniform bounds, restriction compatibility, and
+preservation under strong maps. Proposition~4.3 supplies the same-level
+orbit characterization. For joint realization over an actual tuple,
+the source transports the actual tuple and a witness into small
+categorical submodels above the relevant stabilization bounds, then
+uses a strong map matching the base tuples. Its image realizes the
+extension. Naturality uses order amalgamation and presentation arrows;
+exhaustion is the union argument below.
+
+One may further restrict to the levels of source Theorem~4.11.
+This retains the working package while supplying amalgamation and the
+comparison properties needed later. Those extra conclusions are not
+additional axioms of a working scheme.
+
+\begin{proposition}[Naming bounded data; source Proposition 5.7]
+\label{prop:naming-bounded-data}
+Let $\mathcal C$ be any working scheme, and fix a diagram $q$ of a
+bounded sorted tuple. After raising the lower threshold, the objects
+$(X,\bc^X)$ with $D(\bc^X;X)=q$, and original arrows carrying the
+named tuple to the target's named tuple, form a working scheme. The
+threshold depends on the original scheme and the length of the tuple,
+not on the eligible level of its original witness. This includes
+naming enumerations of fixed small strong vertex models and their
+specified maps.
+\end{proposition}
+\begin{proof}[Explanation of the source construction]
+Transport a witness of $q$ to a fixed eligible level above the tuple
+length and recipe size. For a larger original witness use joint
+realization over the empty tuple; for a smaller witness first use an
+upward presentation arrow. In a well-ordered chart choose supports
+for the named tuple, and let $J$ be their union. The presentations
+$F(J+L)$, naming those fixed terms on $J$, define a recipe in the
+variable order $L$. Absorb the finitely many fixed $J$-positions in
+each term into its label; terms supported wholly on $J$ become
+zero-arity labels. The new recipe remains set-sized and independent
+of the variable level. Order maps fixing $J$ preserve the names.
+
+On further tuples define comparison by
+\[
+ D_q(\ba;(X,\bc^X))=D(\bc^X,\ba;X),
+\]
+meaning equality of the right-hand diagrams defines equality on the
+left. The original package supplies homogeneity, realization, and
+the remaining diagram properties for this comparison. Homogeneity
+on the named tuple identifies all the named objects with these
+presentations. Supports give mixed downward closure containing the
+names; chain unions and exhaustion preserve them.
+
+If part of the tuple enumerates a strong submodel in the original
+witness, compare that witness and the transported one in a common
+larger eligible target. Homogeneity matches the enumerations there;
+strongness of the original image and coherence imply strongness in
+the transported vertex. Thus naming preserves the intended strong
+submodels, not just their atomic enumerations
+\cite[Proposition 5.7, p.~34]{oai-ecc}.
+\end{proof}
+
+Applied to the initial scheme, this still has one vertex. Naming a
+small submodel by listing its elements does not add a vertex to the
+shape. Proposition~\ref{prop:naming-bounded-data} itself is more
+general: applied to a scheme with several vertices, it retains that
+shape. By Lemma~\ref{lem:source-la}, the resulting diagram comparison
+also agrees with the lifted automorphism comparison of the named scheme.
+
+\begin{proposition}[Exhaustion for the initial and named schemes]
+\label{prop:initial-scheme-exhaustion}
+For the single-model scheme and its named-data expansions, the
+exhaustion conclusion follows from the AEC union axioms and
+preservation of the names. There is no further geometric arrow
+condition in these examples.
+\end{proposition}
+\begin{proof}
+Compatible bounded diagram matches on increasing sets $A_n$ exhausting
+$M$ give a structural embedding $p:M\to N$ by atomic agreement.
+Retain the required witnesses
+\[
+ B_n\leq_\K B_{n+1}\leq_\K M,\qquad
+ |B_n|\subseteq A_n,\qquad
+ M=\bigcup_{n<\omega}B_n,\qquad p[B_n]\leq_\K N.
+\]
+The models $B_n$ have size below the source level; the $A_n$ need
+not be models. Their images are nested strong submodels of $N$,
+so coherence gives $p[B_n]\leq_\K p[B_{n+1}]$. Hence
+\[
+ p[M]=\bigcup_{n<\omega}p[B_n]\leq_\K N
+\]
+by chain unions and the common-upper-bound axiom. Thus $p$ is strong,
+which is precisely membership in $H$ for the initial scheme.
+
+For named objects, arrows are strong maps satisfying
+$p(\bc^M)=\bc^N$. The named comparisons match
+$(\bc^M,\ba_n)$ with $(\bc^N,p\ba_n)$. Include the named tuple
+with these prescribed images in every partial match. Equality of
+the joint atomic diagrams makes the extensions consistent, and
+boundedness of the fixed tuple keeps each list bounded. The union
+therefore preserves the names as well as being strong. If one starts
+with a total structural embedding of the expanded codes, preservation
+of the names is already part of that assumption.
+\end{proof}
+
+\begin{remark}[What the diagram matches contribute to exhaustion]
+Once structural preservation and the strong-image hypotheses are
+supplied, the final union argument needs no further diagram equality.
+The matches construct the structural map and can justify the
+strong-image hypotheses: at one level use a containing-object
+isomorphism; across levels first lift the smaller object to the
+target level and then apply homogeneity. As in the discussion after
+Definition~\ref{def:working-scheme}, the separate whole-arrow extensions
+of the partial matches need not agree away from their prescribed lists.
+
+For several vertices the same union proof works componentwise, while
+atomic compatibility retains the internal maps. The number of vertices
+alone introduces no further exhaustion obligation. Such an obligation
+arises when designated arrows satisfy an additional condition beyond
+componentwise strongness and preservation of the system structure.
+Neither this observation nor the single-model examples settle the
+general higher-level fullness question in
+Remark~\ref{rem:background-aec-generated}.
+\end{remark}
